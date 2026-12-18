@@ -1,0 +1,57 @@
+# Copy this file to config.yaml and fill in your cookie.
+# config.yaml is gitignored because the cookie is a live credential.
+
+# API host (from the HAR). Usually no need to change.
+base_url: "https://webtopserver.smartschool.co.il/server/api"
+web_origin: "https://webtop.smartschool.co.il"
+
+# --- Authentication ---
+# Preferred: direct username/password login (auto re-login on expiry, no
+# manual cookie refresh). Set BOTH username and password to enable it.
+username: ""
+password: ""
+# Re-login proactively after this many seconds (default 3h, like webtop-bot).
+session_ttl_seconds: 10800
+
+# Fallback: reuse a browser session cookie instead (see README). Ignored
+# (optional) once username+password are set.
+cookie: ""
+
+# How often to poll, in seconds (300 = every 5 minutes).
+poll_interval_seconds: 300
+
+# Where to persist "already seen" events so you only get notified once.
+state_file: "state.json"
+
+# Only watch specific kids by first name (Hebrew). Empty list = all kids.
+# Example: ["מיה", "נועה"]
+children_filter: []
+
+# Which notifier to use to "react" to events.
+#   console  -> print to stdout / log
+#   whatsapp -> send via the OpenClaw CLI (openclaw message send)
+notifier: "console"
+
+# WhatsApp recipient for the whatsapp notifier (group JID or phone).
+# Leave empty to keep the console notifier.
+notify_target: ""
+
+# When true, the WhatsApp notifier logs what it would send instead of
+# invoking the OpenClaw CLI (safe for tests/manual checks).
+notifier_dry_run: false
+
+# Reorder Hebrew/Arabic text so it reads right-to-left in the terminal.
+# Requires python-bidi (in requirements.txt). Set to false to print raw
+# logical order (e.g. if you pipe the output somewhere that does its own bidi).
+rtl_console: true
+
+# On startup, print a read-only snapshot of today's items (messages, schedule
+# changes, discipline events, homework) for every kid before monitoring begins.
+summary_on_start: true
+
+# Event sources to watch. Turn off any you don't care about.
+watch:
+  grades: true               # new grades posted (ציונים שוטפים)
+  discipline_events: true   # lateness, missing homework, behavior notes
+  homework: true            # homework posted for today
+  menu_counters: true       # new unread messages / notifications (per account)

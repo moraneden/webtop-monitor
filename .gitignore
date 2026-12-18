@@ -1,0 +1,20 @@
+# Local config holds your session cookie - never commit it
+config.yaml
+state.json
+*.har
+webtop_monitor/.device_id
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+board/candidates.json
+board/update.log
+board/seen.json
+board/items.json
+board/reminders.json
+board/replies.json
+board/kidinfo.json
+board/calendar.json
